@@ -3,7 +3,7 @@ const INK = '#2b2140';
 
 const HEROES = {
   // The kids. Looks live in these two lines plus drawKid(); `scale` sets how tall the figure is drawn.
-  lili:     { kind: 'kid', who: 'sister', name: 'Lili', about: 'The dream flyer', card: '#ffd6ec', scale: .87, tall: false,
+  lili:     { kind: 'kid', who: 'sister', name: 'Liel', about: 'The dream flyer', card: '#ffd6ec', scale: .87, tall: false,
     skin: '#f8cda9', hair: '#b07c4c', hair2: '#8a5c36', shirt: '#22a7e0', trim: '#2b3f8f', pants: '#2b3f8f', shoes: '#f0609a', iris: '#6b3f22', brow: '#8a5c36',
     dreams: ['Fairy, I missed you so much! Teach me how to fly!', "Mommy, I don't want to fall out of bed like Yosi!", "Wow… I'm so strong in my sleep!"] },
   flotzman: { kind: 'kid', who: 'brother', name: 'Flotzman', about: 'His burps save the world', card: '#bfe3ff', scale: .76, tall: true,
@@ -158,7 +158,7 @@ function drawKid(h) {
       <path fill="none" stroke="${h.hair2}" stroke-width="6" stroke-linecap="round" d="M280 70 C232 78 200 104 188 146 M292 72 C268 92 252 112 250 138 M306 74 C300 100 306 122 318 134 M322 74 C350 86 376 112 392 150 M352 78 C388 92 410 118 416 150"/>${cheeks(256, 21)}`,
     front: nose(null), lashes: false,
   };
-  // Lili: big forehead, round cheeks, brown eyes, chestnut hair with a tuft that always stands up, blue-and-navy top.
+  // Liel: big forehead, round cheeks, brown eyes, chestnut hair with a tuft that always stands up, blue-and-navy top.
   return {
     back: `<path fill="${h.hair2}" stroke="${INK}" stroke-width="7" stroke-linejoin="round" d="M160 180 C116 300 118 400 160 432 Q190 420 210 436 H390 Q410 420 440 432 C482 400 484 300 440 180 Z"/>`,
     body: `${limb('M268 480 V556', 24, h.skin)}${limb('M332 480 V556', 24, h.skin)}${sneaker(260, 572, h)}${sneaker(340, 572, h)}
