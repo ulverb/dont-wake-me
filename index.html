@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d3b4f">
+<title>Don't Wake Me!</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="menu" class="screen">
+  <h1>Don't Wake Me!</h1>
+  <p class="sub">Who do you want to poke?</p>
+  <div id="cards"></div>
+</main>
+
+<main id="game" class="screen" hidden>
+  <div class="scenery" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="floor"></div>
+    <div class="rug"></div>
+  </div>
+  <header>
+    <button id="homeBtn" class="round" aria-label="Back to menu">
+      <svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg>
+    </button>
+    <div class="meter">
+      <span id="meterLabel">Wake-o-meter</span>
+      <div class="track"><div id="meterFill"></div></div>
+    </div>
+    <button id="bookBtn" class="pill"><span id="bookCount">0/16</span> Silly Book</button>
+    <button id="soundBtn" class="round" aria-label="Sound" aria-pressed="true">
+      <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="m17 9.500 5 5m0-5-5 5"/></svg>
+    </button>
+  </header>
+  <div id="stage">
+    <div id="hero" role="button" tabindex="0" aria-label="Poke!"></div>
+    <div id="villain" hidden></div>
+    <div id="mom" hidden></div>
+    <div id="extras" hidden>
+      <button id="fightBtn">Fight Mega-Flotz!</button>
+      <button id="momBtn">Flotzman &amp; Mom</button>
+    </div>
+  </div>
+  <footer>
+    <div id="pokes"><b id="pokeCount">0</b><span>pokes</span></div>
+    <div id="tray"></div>
+    <button id="actBtn"></button>
+    <button id="victoryBtn" hidden>💐 Flowers for Mom</button>
+    <button id="shoutBtn">😡 SHOUT!</button>
+    <button id="flowerBtn">💐 FLOWERS</button>
+  </footer>
+</main>
+
+<div id="fx" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+
+<div id="book" class="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+    <div class="sheetTop">
+      <h2 id="bookTitle">Silly Book</h2>
+      <button id="closeBook" class="round" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p id="bookText"></p>
+    <div id="stickers"></div>
+    <button id="resetBtn" class="quiet">Start over</button>
+  </div>
+</div>
+
+<script src="heroes.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+<script src="battle.js"></script>
+<script src="mom.js"></script>
+</body>
+</html>
