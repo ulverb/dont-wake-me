@@ -371,6 +371,13 @@ setInterval(() => {
   if (wake > 0 && Date.now() - lastPoke > 4000) { wake = Math.max(0, wake - 1); drawMeter(); }
 }, 1300);
 
+// On a tablet the first tap opens the game full screen, even from a plain browser tab.
+document.addEventListener('pointerup', () => {
+  if (document.fullscreenElement || !document.documentElement.requestFullscreen) return;
+  if (!matchMedia('(pointer: coarse)').matches || matchMedia('(display-mode: fullscreen)').matches) return;
+  document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+}, true);
+
 drawMenu();
 drawSound();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
